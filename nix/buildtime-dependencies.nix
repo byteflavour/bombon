@@ -89,7 +89,7 @@ let
         if lib.isString license then
           license
         else if !(license ? licenseType) then
-          "LicenseRef-unknown"
+          license.spdxId or "LicenseRef-unknown"
         else if license.licenseType == "simple" then
           license.spdxId or "LicenseRef-nixos-${license.shortName}"
         else if license.licenseType == "compound" then
