@@ -27,6 +27,9 @@
 - Added `passthruVendoredSbom.go` to generate SBOMs for vendored Go
   dependencies of packages built with `buildGoModule`. The SBOM is generated
   with `cyclonedx-gomod`.
+- Added `passthruVendoredSbom.composer` to generate SBOMs for vendored Composer
+  dependencies of packages built with `buildComposerProject2`. The SBOM is
+  generated with the CycloneDX Composer plugin.
 - Added emitting a CycloneDX dependency graph spanning runtime dependencies,
   vendored language-level SBOMs' graphs, and optionally build-time dependencies
   via the `includeBuildtimeDependencies` flag.
@@ -97,6 +100,9 @@
   `fetchurl` understands. The SBOM now references the first mirror instead.
 - Fixed missing source URLs of derivations that have several sources in `srcs`
   and no `src`, like `tzdata`. The URLs of all of them are now included.
+- Fixed licenses that are not from `lib.licenses` but declare their own
+  `spdxId`, e.g. `LicenseRef-acme-proprietary`. They became
+  `LicenseRef-unknown`; their `spdxId` is now kept.
 - A license whose SPDX id the CycloneDX schema does not know, like `TekHVC`,
   is now given by its name. The SBOM did not validate.
 - SBOMs can be generated in pure evaluation, e.g. when bombon is a flake input.
